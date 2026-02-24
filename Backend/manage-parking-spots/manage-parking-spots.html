@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Parking Spots</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Manage Parking Spots</h1>
+        <nav>
+            <button id="addSpotBtn">Add New Spot</button>
+        </nav>
+    </header>
+    <main>
+        <section class="spot-list">
+            <h2>Parking Spots</h2>
+            <table id="spotTable">
+                <thead>
+                    <tr>
+                        <th>Spot #</th>
+                        <th>Spot Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="spotTableBody">
+                    <!-- Dynamic Content -->
+                </tbody>
+            </table>
+        </section>
+        <section class="modal" id="spotModal">
+            <form id="spotForm">
+                <label for="spotNumber">Spot Number:</label>
+                <input type="text" id="spotNumber" name="spotNumber"><br><br>
+                <label for="spotType">Spot Type:</label>
+                <select id="spotType" name="spotType">
+                    <option value="Compact">Compact</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Large">Large</option>
+                    <option value="Handicap">Handicap</option>
+                </select><br><br>
+                <label for="spotStatus">Status:</label>
+                <select id="spotStatus" name="spotStatus">
+                    <option value="Available">Available</option>
+                    <option value="Occupied">Occupied</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select><br><br>
+                <input type="submit" value="Save Spot">
+                <button id="closeModal">Close</button>
+            </form>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+/* Global Styles */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #042e64;
+}
+
+body {
+    background-color: chocolate;
+    background-image: url(pexels-stephanthem-753865.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.container {
+    margin: 0 auto;
+    width: 1024px;
+}
+
+/* Header Styles */
+header {
+    background-color: rgba(255, 255, 255, 0.61);
+    height: 118px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+header img {
+    max-height: 80px;
+}
+
+/* Navigation Styles */
+nav {
+    background-color: rgba(250, 250, 250, 0.568);
+    text-align: center;
+    padding: 14px 0;
+}
+
+nav a {
+    color: #042e64;
+    text-decoration: underline;
+    font-size: 14px;
+    margin: 0 15px;
+    padding: 5px 10px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #0056b3;
+}
+
+/* Main Content Styles */
+main {
+    background-color: rgba(250, 250, 250, 0.568);
+    padding: 40px 20px;
+    text-align: center;
+    color: #042e64;
+    font-size: large;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+main h1 {
+    font-size: 80px;
+    color: #042e64;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-bottom: 20px;
+}
+
+/* Link Styles */
+a {
+    color: #042e64;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* Footer Styles */
+footer {
+    background-color: rgba(7, 76, 141, 0.527);
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    font-size: 16px;
+}
+
+/* QR Code Container */
+#qrcode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    width: 100%;
+    height: 400px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    main h1 {
+        font-size: 50px;
+    }
+}

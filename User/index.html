@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Park - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Body and overall page setup */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Container for the form */
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 9px;
+            box-shadow: 0 10px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Headings for Sign In and Sign Up */
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* Input fields */
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        /* Focus effect on input fields */
+        input:focus,
+        select:focus {
+            border-color: #5a67d8;
+            outline: none;
+            box-shadow: 0 0 5px rgba(90, 103, 216, 0.3);
+        }
+
+        /* Button styling */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #5a67d8;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #4c51bf;
+        }
+
+        /* Link for switching between forms */
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: #5a67d8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Smooth transitions for form changes */
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        /* Styling the form labels */
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Sign Up Form -->
+        <div class="form-container active" id="signUpForm">
+            <h2>Quick Park - Sign Up</h2>
+            <form action="signup.php" method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <label for="vehicletype">Vehicle Type</label>
+                <select name="vehicletype" required>
+                    <option value="car">Car</option>
+                    <option value="bike">Bike</option>
+                    <option value="truck">Truck</option>
+                </select>
+                <input type="text" name="vehicle_reg_number" placeholder="Vehicle Registration Number" required>
+                <input type="text" name="mobile_number" placeholder="Mobile Number" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="btn">Sign Up</button>
+            </form>
+            <div class="link">
+                <a href="#" onclick="showSignIn()">Already have an account? Sign In</a>
+            </div>
+        </div>
+
+        <!-- Sign In Form -->
+        <div class="form-container" id="signInForm">
+            <h2>Quick Park - Sign In</h2>
+            <form action="signin.php" method="POST">
+                <input type="text" name="username_or_email" placeholder="Username or Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            <div class="link">
+                <a href="#" onclick="showSignUp()">Don’t have an account? Sign Up</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSignUp() {
+            document.getElementById('signInForm').style.display = 'none';
+            document.getElementById('signUpForm').style.display = 'block';
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+        }
+
+        function showSignIn() {
+            document.getElementById('signInForm').style.display = 'block';
+            document.getElementById('signUpForm').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+        }
+
+        function showForgotPassword() {
+            document.getElementById('signInForm').style.display = 'none';
+            document.getElementById('signUpForm').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = 'block';
+        }
+
+        function handleSignIn(event) {
+            event.preventDefault();
+            window.location.href = "dashboard.html";
+        }
+
+        function handleSignUp(event) {
+            event.preventDefault();
+            window.location.href = "dashboard.html";
+        }
+
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            alert('Password reset link has been sent to your email.');
+        }
+    </script>
+
+    
+</body>
+
+</html>

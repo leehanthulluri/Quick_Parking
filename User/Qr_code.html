@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Your QR Code</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.png" alt="logo for Quick Park">
+        </header>
+
+        <nav>
+            <a href="dashboard.html">BACK TO RESERVATION</a> 
+        </nav>
+
+        <main>
+            <h1>Your Parking Slot Reservation QR Code</h1>
+        
+            <div id="reservation-details"></div>
+
+            <div id="qrcode" style="margin-top: 20px;"></div>
+        </main>
+
+        <footer></footer>
+    </div>
+
+    <script>
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                name: params.get('name'),
+                slot: params.get('slot'),
+                time: params.get('time'),
+                preferences: params.get('preferences') 
+            };
+        }
+
+        const reservation = getUrlParams();
+
+        const reservationDetails = `Name: ${reservation.name} <br> 
+                                    Slot: ${reservation.slot} <br> 
+                                    Time: ${reservation.time} <br> 
+                                    Preferences: ${reservation.preferences}`;
+
+        document.getElementById('reservation-details').innerHTML = `<p>${reservationDetails}</p>`;
+
+        const qrCodeContainer = document.getElementById('qrcode');
+        const qrCodeData = `Name: ${reservation.name}\nSlot: ${reservation.slot}\nTime: ${reservation.time}\nPreferences: ${reservation.preferences}`;
+        new QRCode(qrCodeContainer, qrCodeData);
+    </script>
+</body>
+
+</html>
